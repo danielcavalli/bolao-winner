@@ -1,0 +1,27 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# generated outputs (reproducible from code + data)
+artifacts/
+!artifacts/.gitkeep
+
+# ── personal pool data + acquired datasets — NEVER publish ──────────────────
+# friends' picks/handles, acquired odds/evidence/team-context, live overlays.
+# NOTE: leading slash anchors to the repo ROOT so the CODE package
+# src/wcbolao/data/ is NOT matched (only the top-level data/ directory).
+/data/
+# loose acquired data dumps at the repo root
+/cze_dataset.json
+/rsa-team-context.json
+/team_news_*.json
+/*-team-context.json
+/*-dataset.json
+# local secrets / config
+.env
+.env.*

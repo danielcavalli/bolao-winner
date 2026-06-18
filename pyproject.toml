@@ -1,0 +1,30 @@
+[project]
+name = "bolao-winner"
+version = "0.2.0"
+description = "Reconstructable market-maker score-prediction system for a World Cup 2026 bolao (see RFC.md)"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+keywords = ["football", "soccer", "world-cup", "prediction", "poisson", "betting-pool"]
+dependencies = [
+    "numpy", "scipy", "pandas", "matplotlib",
+    "pydantic>=2", "pyyaml", "jsonschema", "rich",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+wcbolao = "wcbolao.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/wcbolao"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
